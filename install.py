@@ -109,7 +109,7 @@ def install(steam, destination, archive, runtime):
                   *(steam / g / "pak01_dir.vpk" for g in GROUPS[:3])):
         if not asset.exists():
             raise ValueError(f"Required file missing from the Mac Steam installation: {asset}")
-    subprocess.run(["lipo", "-verify_arch", "arm64", steam_api], check=True)
+    subprocess.run(["lipo", steam_api, "-verify_arch", "arm64"], check=True)
     destination.parent.mkdir(parents=True, exist_ok=True)
     # Publish the completed app and its matching game directory together.
     with tempfile.TemporaryDirectory(dir=destination.parent) as temp:

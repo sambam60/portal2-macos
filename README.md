@@ -11,7 +11,7 @@ An unofficial experimental macOS runtime for the Steam edition of Portal 2. This
    brew install python sdl2-compat ffmpeg freetype fontconfig libpng mpg123
    ```
 
-3. Download [install.py for this release](https://raw.githubusercontent.com/sambam60/portal2-macos/v0.1.0-alpha.1/install.py) and run it with Python 3.9 or newer.
+3. Download [the installer](https://raw.githubusercontent.com/sambam60/portal2-macos/main/install.py) and run it with Python 3.9 or newer.
 
    ```sh
    python3 ~/Downloads/install.py
@@ -30,6 +30,8 @@ An unofficial experimental macOS runtime for the Steam edition of Portal 2. This
    ```
 
 The installer downloads the [compiled ARM64 runtime](https://github.com/sambam60/portal2-macos/releases/tag/v0.1.0-alpha.1), verifies its SHA-256 digest and assembles the app locally. It stages the Steam content in a separate directory, using copy-on-write clones where the filesystem supports them. Across volumes it copies the files in full. New saves and settings live in the separate installation. Keep its game directory at the path chosen during installation.
+
+On a fresh install, the installer copies saves, Puzzle Maker chambers and downloaded Workshop maps from your local Portal 2 game folders. This is a one-time copy. Subsequent changes in each installation stay separate. Loading saves made by the 32-bit retail game is still unverified.
 
 To use an already downloaded runtime, pass `--archive /path/to/portal2-macos-arm64.zip`. To choose another install location, pass `--destination /path/to/new-directory`. The installer requires an unused destination and reports any missing Homebrew library paths. This build links to FFmpeg libraries avcodec 63, avformat 63, avutil 61 and swresample 7. Other ABI versions need a matching runtime build.
 

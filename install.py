@@ -21,7 +21,7 @@ SHA256 = "7ed3bf05e8aa302cb4fee11f14683dccc3b393b59f5e1fc77579d70563679d4b"
 STEAM = Path.home() / "Library/Application Support/Steam/steamapps/common/Portal 2"
 DEFAULT_ROOT = Path.home() / "Library/Application Support/Portal 2 ARM64"
 GROUPS = ("portal2", "portal2_dlc1", "portal2_dlc2", "platform", "update")
-SKIP_DIRS = {"bin", "save", "screenshots", "demos", "download", "downloads", "workshop", "puzzles", "custom"}
+SKIP_DIRS = {"bin", "screenshots", "demos", "download", "downloads", "custom"}
 SKIP_FILES = {"config.cfg", "video.txt", "videodefaults.txt", "autoexec.cfg", "userconfig.cfg",
               "splitscreen_config.txt", "voice_ban.dt", "stats.txt"}
 ENGINE = ("datacache engine filesystem_stdio inputsystem launcher libtier0 libtogl libvstdlib localize "
@@ -67,7 +67,7 @@ def copy_content(steam, game):
             for name in files:
                 src = parent / name
                 if (name.startswith(".") or name.lower() in SKIP_FILES or src.is_symlink()
-                        or src.suffix.lower() in {".so", ".dylib", ".exe", ".dll", ".sav", ".dem", ".log", ".tmp"}):
+                        or src.suffix.lower() in {".so", ".dylib", ".exe", ".dll", ".dem", ".log", ".tmp"}):
                     continue
                 if clone(os.fsencode(src), os.fsencode(dest / name), 0) != 0:
                     code = ctypes.get_errno()

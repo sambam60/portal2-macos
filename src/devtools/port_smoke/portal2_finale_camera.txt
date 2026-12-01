@@ -1,0 +1,6 @@
+test_wait 12
+getpos
+script printl("FINALE_CAMERA_LINK " + (Entities.FindByClassname(null,"info_camera_link") != null))
+test_wait 4
+echo FINALE_VISIBILITY_FRAMES_PASSED
+quit

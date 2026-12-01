@@ -1,0 +1,34 @@
+// Shared settings for VPC-generated Xcode projects (arm64 macOS port).
+// Derived from external/vpc/devtools/base.xcconfig, which targeted i386 / macOS 10.6 SDK.
+ALWAYS_SEARCH_USER_PATHS = YES
+// Game targets share header names such as cbase.h and iinput.h. Honor VPC's include order.
+VPC_USE_HEADERMAP_client = NO
+VPC_USE_HEADERMAP_server = NO
+USE_HEADERMAP = $(VPC_USE_HEADERMAP_$(PRODUCT_NAME):default=YES)
+HEADER_SEARCH_PATHS = $(HEADER_SEARCH_PATHS) $(SDKROOT)/usr/include/malloc $(SOURCE_ROOT)/thirdparty/sse2neon/x86shim /opt/homebrew/include/freetype2 /opt/homebrew/include
+
+ARCHS = arm64
+ONLY_ACTIVE_ARCH = NO
+COPY_PHASE_STRIP = NO
+DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
+
+DEAD_CODE_STRIPPING = YES
+PRESERVE_DEAD_CODE_INITS_AND_TERMS = YES
+
+GCC_C_LANGUAGE_STANDARD = gnu99
+CLANG_CXX_LANGUAGE_STANDARD = gnu++11
+CLANG_CXX_LIBRARY = libc++
+GCC_ENABLE_OBJC_EXCEPTIONS = YES
+GCC_PREPROCESSOR_DEFINITIONS = _DLL_EXT=.dylib
+GCC_SYMBOLS_PRIVATE_EXTERN = YES
+
+GCC_WARN_ABOUT_INVALID_OFFSETOF_MACRO = NO
+WARNING_CFLAGS = -Wno-deprecated-writable-strings -Wno-c++11-narrowing -Wno-reserved-user-defined-literal
+CLANG_WARN_CXX0X_EXTENSIONS = NO
+
+SDKROOT = macosx
+MACOSX_DEPLOYMENT_TARGET = 12.0
+
+// Let the linker ad-hoc sign at link time. The generated publish script copies products to game/bin
+// before Xcode's own CodeSign step runs, and arm64 macOS refuses to load unsigned code.
+CODE_SIGNING_ALLOWED = NO

@@ -1,0 +1,33 @@
+test_wait 18
+sv_cheats 1
+god
+notarget
+noclip
+setpos -192 790 24
+setang 0 90 0
+cl_drawhud 0
+r_drawviewmodel 0
+portal_place 0 0 -192 925 88 0 -90 0
+portal_place 0 1 -90 1010 88 0 0 0
+test_wait 4
+portal_report
+jpeg metal_view_east 96
+test_wait 2
+portal_place 0 1 -90 1010 88 0 90 0
+test_wait 3
+portal_report
+jpeg metal_view_north 96
+test_wait 2
+cl_drawhud 1
+r_drawviewmodel 1
+mat_setvideomode 960 540 1
+test_wait 4
+jpeg metal_resized 95
+test_wait 2
+gameui_activate
+test_wait 2
+jpeg metal_pause 95
+test_wait 2
+gameui_hide
+echo METAL_PORTAL_TEST_DONE
+quit

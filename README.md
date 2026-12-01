@@ -43,6 +43,10 @@ Metal testing covers the animated chamber door, indicator lights, linked portals
 
 For a crash report, include the map, what you did just before the crash, the macOS version and the top frames of the crashed thread. A useful report can be made without uploading a save or crash dump.
 
+## Source
+
+The [source tree](src/) contains the engine, client, server, tools, and Apple Silicon port changes. The Mac packaging and Metal build scripts are in [devtools/macos](src/devtools/macos/). To play, use the installer above with your Steam copy of Portal 2.
+
 ## Credits
 
 Portal 2 is a Valve game. This project is independent of Valve. The Mac port uses work from [P2ACE](https://github.com/P2ACE/src) and [Kisak-Strike](https://github.com/SwagSoftware/Kisak-Strike). The Metal renderer uses [mtld3d](https://github.com/kanapitsas/mtld3d) from the [source-recomp ARM64 host package](https://github.com/kanapitsas/source-recomp/releases/tag/host-deps-1). Its license is included in the Metal archive. Game content comes from each player's Steam installation.

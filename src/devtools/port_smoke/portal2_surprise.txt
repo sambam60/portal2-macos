@@ -1,0 +1,6 @@
+test_wait 18
+script surpriseTurret <- Entities.FindByClassname(null,"npc_portal_turret_floor")
+script function turretAtStart(t) { return t && t.GetModelName() == "models/npcs/turret/turret.mdl" && (t.GetOrigin() - Vector(-192,1064,0)).Length() < 2 && t.GetUpVector().z > 0.99 }
+script printl(turretAtStart(surpriseTurret) ? "SURPRISE_TURRET_PASS" : "SURPRISE_TURRET_FAIL")
+test_wait 14
+script printl(turretAtStart(surpriseTurret) ? "SURPRISE_TURRET_PASS" : "SURPRISE_TURRET_FAIL")

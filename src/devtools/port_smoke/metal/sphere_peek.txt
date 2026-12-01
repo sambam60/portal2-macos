@@ -1,0 +1,37 @@
+test_wait 25
+sv_cheats 1
+noclip
+setpos_exact -1789.729858 1153.849365 -197.568604
+setang_exact -6.862811 107.544762 0
+ent_fire door_0-testchamber_door unlock
+ent_fire door_0-testchamber_door open
+test_wait 3
+jpeg chamber_door 98
+test_wait 1
+setpos_exact -1730 1450 -192
+setang_exact -32 75 0
+test_wait 2
+jpeg chamber_indicators 98
+test_wait 1
+setpos_exact -1650 1580 -140
+setang_exact 50 0 0
+portal_place 0 0 -1560 1580 -191.98 -90 0 0
+portal_place 0 1 -1740 1580 -191.98 -90 0 0
+cl_drawhud 0
+test_wait 3
+portal_report
+jpeg chamber_chell_portal 98
+test_wait 1
+setpos_exact -1650 1540 -192
+setang_exact 5 90 0
+thirdperson
+cam_collision 0
+cam_idealdist 105
+cam_idealpitch 8
+cam_idealyaw 135
+test_wait 3
+jpeg chamber_chell 98
+test_wait 1
+cl_drawhud 1
+firstperson
+quit

@@ -1,0 +1,35 @@
+//-----------------------------------------------------------------------------
+//	localize.dll project script
+//-----------------------------------------------------------------------------
+
+$macro SRCDIR		".."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+
+$include "$SRCDIR\vpc_scripts\source_dll_base.vpc"
+
+$Configuration
+{
+	$Linker [$POSIX]
+	{
+		$SystemLibraries                                                        "iconv" [$OSXALL]
+	}
+}
+
+$Project "localize"
+{
+	$Folder	"Public Header Files"
+	{
+		$File "$SRCDIR\public\localize\ilocalize.h"
+	}
+
+	$Folder "Source Files"
+	{
+		$File "localize.cpp"
+		$File "$SRCDIR\public\unicodefilehelpers.cpp"
+	}
+	
+	$Folder "Link Libraries"
+	{
+		$Lib "tier2"
+	}
+}

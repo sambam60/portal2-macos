@@ -1,0 +1,11 @@
+test_wait 15
+sv_cheats 1
+script Entities.FindByClassname(null,"prop_button").__KeyValueFromString("targetname","arm64_saved_button")
+script printl("BEFORE_SAVE " + Entities.FindByClassname(null,"prop_button").GetName())
+save arm64_smoke
+test_wait 4
+script Entities.FindByClassname(null,"prop_button").__KeyValueFromString("targetname","arm64_changed_button")
+script printl("AFTER_CHANGE " + Entities.FindByClassname(null,"prop_button").GetName())
+load arm64_smoke
+test_wait 12
+script printl("AFTER_LOAD " + Entities.FindByClassname(null,"prop_button").GetName())
